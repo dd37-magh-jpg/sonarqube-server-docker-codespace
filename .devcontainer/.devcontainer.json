@@ -1,0 +1,15 @@
+{
+  "name": "SonarQube Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [9000],
+  "portsAttributes": {
+    "9000": {
+      "label": "SonarQube Server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "sudo sysctl -w vm.max_map_count=524288 && sudo sysctl -w fs.file-max=131072"
+}
